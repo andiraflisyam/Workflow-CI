@@ -1,0 +1,25 @@
+name: heart_disease_modelling
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      train_path:
+        type: str
+        default: "heart_disease_preprocessing/heart_disease_preprocessing_train.csv"
+      test_path:
+        type: str
+        default: "heart_disease_preprocessing/heart_disease_preprocessing_test.csv"
+      n_estimators:
+        type: int
+        default: 100
+      random_state:
+        type: int
+        default: 42
+    command: >
+      python modelling.py
+        --train_path {train_path}
+        --test_path {test_path}
+        --n_estimators {n_estimators}
+        --random_state {random_state}
